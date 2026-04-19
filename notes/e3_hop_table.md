@@ -12,10 +12,10 @@ In this model, `msg` is Python-constructed, typed by role.
 
 | Hop | Verification relation | msg source type | msg construction in code | Meaning |
 |---|---|---|---|---|
-| hop1 | `IKEY -> k1` | KEY-msg | `_m_key(k1_pub) = sha256("KEY|" + k1_pub)` | Root key authorizes first delegated key |
-| hop2 | `k1 -> k2` | KEY-msg | `_m_key(k2_pub) = sha256("KEY|" + k2_pub)` | Delegation continues to next key |
-| hop3 | `k2 -> d2` | DATA-msg | `_m_data("d2") = sha256("DATA|" + b"d2")` | Delegated key authorizes data item d2 |
-| hop4 | `k1 -> d1` | DATA-msg | `_m_data("d1") = sha256("DATA|" + b"d1")` | Upper delegated key authorizes data item d1 |
+| hop1 | `IKEY -> k1` | KEY-msg | `_m_key(k1_pub) = sha256(b"KEY\|" + k1_pub)` | Root key authorizes first delegated key |
+| hop2 | `k1 -> k2` | KEY-msg | `_m_key(k2_pub) = sha256(b"KEY\|" + k2_pub)` | Delegation continues to next key |
+| hop3 | `k2 -> d2` | DATA-msg | `_m_data("d2") = sha256(b"DATA\|" + b"d2")` | Delegated key authorizes data item d2 |
+| hop4 | `k1 -> d1` | DATA-msg | `_m_data("d1") = sha256(b"DATA\|" + b"d1")` | Upper delegated key authorizes data item d1 |
 
 ---
 
