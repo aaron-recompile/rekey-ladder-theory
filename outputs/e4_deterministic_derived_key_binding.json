@@ -1,0 +1,72 @@
+{
+  "params": {
+    "lock1": 500000123,
+    "lock2": 500000124
+  },
+  "derived_keys": {
+    "key1_pub_hex": "0370b25152e9675e4e7094a64d87c3c5ca05354071ef415d36d70e02069611a55b",
+    "key2_pub_hex": "0209e3058b33a103be3749d20a7ad395761430b1afd6602bf4e8602f6ceb7e5999",
+    "bad_pub_hex": "02001bec27892b980c24200d1ddf9179b4743ad24d37c855a1130946710a08b448"
+  },
+  "cases": {
+    "A_key1_with_state1": {
+      "verify_ok": true,
+      "script_ok": true
+    },
+    "B_key1_with_state2": {
+      "verify_ok": false,
+      "script_ok": false
+    },
+    "C_key2_with_state1": {
+      "verify_ok": false,
+      "script_ok": false
+    },
+    "D_key2_with_state2": {
+      "verify_ok": true,
+      "script_ok": true
+    },
+    "E_bad_derivation_state1": {
+      "verify_ok": true,
+      "script_ok": true
+    },
+    "F_bad_derivation_state2": {
+      "verify_ok": true,
+      "script_ok": true
+    }
+  },
+  "pair_matrix": [
+    {
+      "key": "key1",
+      "state": "state1",
+      "verify_ok": true
+    },
+    {
+      "key": "key1",
+      "state": "state2",
+      "verify_ok": false
+    },
+    {
+      "key": "key2",
+      "state": "state1",
+      "verify_ok": false
+    },
+    {
+      "key": "key2",
+      "state": "state2",
+      "verify_ok": true
+    }
+  ],
+  "checks": {
+    "E4_A_passes": true,
+    "E4_B_cross_fails": true,
+    "E4_C_cross_fails": true,
+    "E4_D_passes": true,
+    "E4_good_derivation_enforces_state_binding": true,
+    "E4_bad_derivation_reuse_risk_present": true
+  },
+  "takeaway": "State-indexed deterministic key derivation can encode binding in key space. If state is omitted from derivation, key reuse risk returns.",
+  "limits": [
+    "Model-level harness, not full VM/interpreter proof.",
+    "Uses simplified derivation function for controlled demonstration."
+  ]
+}

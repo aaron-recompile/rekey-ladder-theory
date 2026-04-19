@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtualenvs
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+
+# Local artifact dumps (use --write-artifact to opt in)
+*.local.json
